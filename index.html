@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Management System</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo">
+                <i class="fas fa-book"></i>
+            </div>
+            <button class="nav-btn active" data-section="dashboard">Dashboard</button>
+            <button class="nav-btn" data-section="books">Books</button>
+            <button class="nav-btn" data-section="authors">Authors</button>
+            <button class="nav-btn" data-section="categories">Categories</button>
+            <button class="nav-btn" data-section="sales">Sales</button>
+            <button class="nav-btn" data-section="reports">Reports</button>
+        </div>
+        <div class="nav-right">
+            <span class="user-info">Admin User <i class="fas fa-chevron-down"></i></span>
+            <div class="system-logo">
+                <i class="fas fa-book-open"></i>
+                <span>Book Management System</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Section -->
+    <section id="dashboard" class="section active">
+        <div class="section-header">
+            <h2><i class="fas fa-tachometer-alt"></i> Dashboard</h2>
+        </div>
+        
+        <!-- Metrics Cards -->
+        <div class="metrics-container">
+            <div class="metric-card blue">
+                <div class="metric-icon">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>Total Books</h3>
+                    <p id="totalBooks">0</p>
+                </div>
+            </div>
+            
+            <div class="metric-card red">
+                <div class="metric-icon">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>Low Stock Alerts</h3>
+                    <p id="lowStockAlerts">0</p>
+                </div>
+            </div>
+            
+            <div class="metric-card green">
+                <div class="metric-icon">
+                    <i class="fas fa-dollar-sign"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>Today's Sales</h3>
+                    <p id="todaySales">$0.00</p>
+                </div>
+            </div>
+            
+            <div class="metric-card orange">
+                <div class="metric-icon">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="metric-content">
+                    <h3>Overdue Returns</h3>
+                    <p id="overdueReturns">0</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dashboard Content -->
+        <div class="dashboard-content">
+            <div class="dashboard-panel">
+                <h3><i class="fas fa-exclamation-triangle"></i> Low Stock Alerts</h3>
+                <div id="lowStockList" class="alert-list">
+                    <!-- Low stock items will be populated here -->
+                </div>
+            </div>
+            
+            <div class="dashboard-panel">
+                <h3><i class="fas fa-clock"></i> Overdue Returns</h3>
+                <div id="overdueList" class="alert-list">
+                    <p class="no-data">No overdue returns</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Books Section -->
+    <section id="books" class="section">
+        <div class="section-header">
+            <h2><i class="fas fa-book"></i> Books Management</h2>
+            <button class="add-btn" onclick="openBookModal()">
+                <i class="fas fa-plus"></i> Add New Book
+            </button>
+        </div>
+        
+        <div class="content-container">
+            <div class="search-bar">
+                <input type="text" id="bookSearch" placeholder="Search books...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="table-container">
+                <table id="booksTable">
+                    <thead>
+                        <tr>
+                            <th>Title</th>
+                            <th>Author</th>
+                            <th>Category</th>
+                            <th>Stock</th>
+                            <th>Price</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="booksTableBody">
+                        <!-- Books will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Authors Section -->
+    <section id="authors" class="section">
+        <div class="section-header">
+            <h2><i class="fas fa-user-edit"></i> Authors Management</h2>
+            <button class="add-btn" onclick="openAuthorModal()">
+                <i class="fas fa-plus"></i> Add New Author
+            </button>
+        </div>
+        
+        <div class="content-container">
+            <div class="search-bar">
+                <input type="text" id="authorSearch" placeholder="Search authors...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="table-container">
+                <table id="authorsTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Email</th>
+                            <th>Books Count</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="authorsTableBody">
+                        <!-- Authors will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Categories Section -->
+    <section id="categories" class="section">
+        <div class="section-header">
+            <h2><i class="fas fa-tags"></i> Categories Management</h2>
+            <button class="add-btn" onclick="openCategoryModal()">
+                <i class="fas fa-plus"></i> Add New Category
+            </button>
+        </div>
+        
+        <div class="content-container">
+            <div class="search-bar">
+                <input type="text" id="categorySearch" placeholder="Search categories...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="table-container">
+                <table id="categoriesTable">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Description</th>
+                            <th>Books Count</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="categoriesTableBody">
+                        <!-- Categories will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Sales Section -->
+    <section id="sales" class="section">
+        <div class="section-header">
+            <h2><i class="fas fa-chart-line"></i> Sales Management</h2>
+            <button class="add-btn" onclick="openSaleModal()">
+                <i class="fas fa-plus"></i> Record Sale
+            </button>
+        </div>
+        
+        <div class="content-container">
+            <div class="search-bar">
+                <input type="text" id="saleSearch" placeholder="Search sales...">
+                <i class="fas fa-search"></i>
+            </div>
+            
+            <div class="table-container">
+                <table id="salesTable">
+                    <thead>
+                        <tr>
+                            <th>Date</th>
+                            <th>Book</th>
+                            <th>Quantity</th>
+                            <th>Total</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="salesTableBody">
+                        <!-- Sales will be populated here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reports Section -->
+    <section id="reports" class="section">
+        <div class="section-header">
+            <h2><i class="fas fa-chart-bar"></i> Reports</h2>
+        </div>
+        
+        <div class="reports-container">
+            <div class="report-card">
+                <h3>Top Selling Books</h3>
+                <div id="topBooksChart" class="chart-placeholder">
+                    <p>Chart will be displayed here</p>
+                </div>
+            </div>
+            
+            <div class="report-card">
+                <h3>Sales by Category</h3>
+                <div id="categoryChart" class="chart-placeholder">
+                    <p>Chart will be displayed here</p>
+                </div>
+            </div>
+            
+            <div class="report-card">
+                <h3>Monthly Sales</h3>
+                <div id="monthlyChart" class="chart-placeholder">
+                    <p>Chart will be displayed here</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Book Modal -->
+    <div id="bookModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="bookModalTitle">Add New Book</h3>
+                <span class="close" onclick="closeBookModal()">&times;</span>
+            </div>
+            <form id="bookForm">
+                <div class="form-group">
+                    <label for="bookTitle">Title</label>
+                    <input type="text" id="bookTitle" required>
+                </div>
+                <div class="form-group">
+                    <label for="bookAuthor">Author</label>
+                    <select id="bookAuthor" required>
+                        <option value="">Select Author</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="bookCategory">Category</label>
+                    <select id="bookCategory" required>
+                        <option value="">Select Category</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="bookStock">Stock</label>
+                        <input type="number" id="bookStock" min="0" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookPrice">Price ($)</label>
+                        <input type="number" id="bookPrice" min="0" step="0.01" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="bookDescription">Description</label>
+                    <textarea id="bookDescription" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeBookModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Book</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Author Modal -->
+    <div id="authorModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="authorModalTitle">Add New Author</h3>
+                <span class="close" onclick="closeAuthorModal()">&times;</span>
+            </div>
+            <form id="authorForm">
+                <div class="form-group">
+                    <label for="authorName">Name</label>
+                    <input type="text" id="authorName" required>
+                </div>
+                <div class="form-group">
+                    <label for="authorEmail">Email</label>
+                    <input type="email" id="authorEmail" required>
+                </div>
+                <div class="form-group">
+                    <label for="authorBio">Bio</label>
+                    <textarea id="authorBio" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeAuthorModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Author</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Category Modal -->
+    <div id="categoryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="categoryModalTitle">Add New Category</h3>
+                <span class="close" onclick="closeCategoryModal()">&times;</span>
+            </div>
+            <form id="categoryForm">
+                <div class="form-group">
+                    <label for="categoryName">Name</label>
+                    <input type="text" id="categoryName" required>
+                </div>
+                <div class="form-group">
+                    <label for="categoryDescription">Description</label>
+                    <textarea id="categoryDescription" rows="3"></textarea>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeCategoryModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Save Category</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Sale Modal -->
+    <div id="saleModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="saleModalTitle">Record Sale</h3>
+                <span class="close" onclick="closeSaleModal()">&times;</span>
+            </div>
+            <form id="saleForm">
+                <div class="form-group">
+                    <label for="saleBook">Book</label>
+                    <select id="saleBook" required>
+                        <option value="">Select Book</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="saleQuantity">Quantity</label>
+                    <input type="number" id="saleQuantity" min="1" required>
+                </div>
+                <div class="form-group">
+                    <label for="saleDate">Date</label>
+                    <input type="date" id="saleDate" required>
+                </div>
+                <div class="modal-actions">
+                    <button type="button" onclick="closeSaleModal()" class="btn-secondary">Cancel</button>
+                    <button type="submit" class="btn-primary">Record Sale</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
